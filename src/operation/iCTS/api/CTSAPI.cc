@@ -621,7 +621,7 @@ std::vector<icts::CtsCellLib*> CTSAPI::getAllBufferLibs()
     auto* buf_lib = getCellLib(buf_cell);
     all_buf_libs.emplace_back(buf_lib);
   });
-  auto cmp = [](CtsCellLib* lib_1, CtsCellLib* lib_2) { return lib_1->getDelayIntercept() < lib_1->getDelayIntercept(); };
+  auto cmp = [](CtsCellLib* lib_1, CtsCellLib* lib_2) { return lib_1->getDelayIntercept() < lib_2->getDelayIntercept(); };
   std::ranges::sort(all_buf_libs, cmp);
   return all_buf_libs;
 }
